@@ -26,13 +26,22 @@ DataForSEO provides far richer competitor intelligence than the YouTube Data API
 6. **Volume + difficulty for gaps**: Batch all identified keyword gaps into `kw_data_google_ads_search_volume` and `dataforseo_labs_bulk_keyword_difficulty` to quantify the opportunity.
 7. **Trend validation**: Use `kw_data_google_trends_explore` on top keyword gaps to confirm they're rising, not declining.
 
-**Fallback:** If DataForSEO is unavailable, use `execution/search_competitor_videos.py` (YouTube Data API, 100 units/search) and WebSearch.
+**Fallback order** when DataForSEO is unavailable:
+
+1. **YouTube API key configured**: `execution/fetch_channel_data.py` and `execution/search_competitor_videos.py` (100 searches/day)
+2. **No API key, `yt-dlp` installed**: `execution/fetch_public_data.py`
+   - `channel @handle --max 60`: subscribers, median and mean views, outliers
+   - `search "keyword" --max 20`: who ranks and with how many views
+   - `comments VIDEO_ID --max 100`: top comments for the audience gap
+3. **Neither**: web search, and ask the user for data
+
+With `fetch_public_data.py`, ages are approximate and statistics cover only the listed uploads. Say so in the report. Do not estimate search volume from it: report views of ranking videos instead. A keyword with few results may mean low demand, not opportunity; label it unproven until a video confirms it.
 
 **Efficiency:** Typical competitor analysis costs ~$0.02 (6-10 API calls). Use video_info in batches where possible.
 
 ## Parallel Agents
 
-**Yes — spawn 4 parallel agents.** Each agent operates independently and produces its own section of the final output. Use DataForSEO YouTube tools (`serp_youtube_organic_live_advanced`, `serp_youtube_video_info_live_advanced`, `serp_youtube_video_comments_live_advanced`) as the primary data source. Fall back to `execution/search_competitor_videos.py` if DataForSEO is unavailable.
+**Use 4 parallel agents if the host supports them and permits it; otherwise do the four parts in sequence.** Each part operates independently and produces its own section of the final output. Use DataForSEO YouTube tools (`serp_youtube_organic_live_advanced`, `serp_youtube_video_info_live_advanced`, `serp_youtube_video_comments_live_advanced`) as the primary data source. If it is unavailable, follow the fallback order above.
 
 ### Agent A: Top Video Analysis
 - Retrieve each competitor's top 10 videos by view count
@@ -63,7 +72,7 @@ DataForSEO provides far richer competitor intelligence than the YouTube Data API
 
 1. Load both reference files. Internalise SEO keyword analysis methods and algorithm signals that determine which content gets recommended.
 2. Validate competitor channels. Confirm each is in the same or adjacent niche as the user.
-3. Spawn all 4 agents in parallel. Each agent uses DataForSEO YouTube tools as the primary data source (`serp_youtube_organic_live_advanced`, `serp_youtube_video_info_live_advanced`, `serp_youtube_video_comments_live_advanced`, `serp_youtube_video_subtitles_live_advanced`). Fall back to `execution/search_competitor_videos.py` if DataForSEO is unavailable.
+3. Start the four parts, in parallel where possible. Each uses DataForSEO YouTube tools as the primary data source (`serp_youtube_organic_live_advanced`, `serp_youtube_video_info_live_advanced`, `serp_youtube_video_comments_live_advanced`, `serp_youtube_video_subtitles_live_advanced`). If it is unavailable, follow the fallback order above.
 4. Agent A retrieves top 10 videos per competitor and analyses title/thumbnail/topic patterns.
 5. Agent B extracts keywords from competitor content and identifies gaps against the user's existing videos.
 6. Agent C catalogues content formats and identifies format opportunities.
@@ -211,7 +220,7 @@ How to cover the same topics as competitors while standing out:
 
 ## Quality Criteria
 
-- All 4 agents produce output; no section is left empty or marked as unavailable
+- All 4 parts produce output. If data cannot be obtained, say so plainly instead of filling the section with guesses
 - Competitor profiles include realistic estimates, not fabricated precision
 - Content gap map shows clear opportunities where competitors have coverage and the user does not
 - Keyword gaps include difficulty and search volume assessments, not just topic names

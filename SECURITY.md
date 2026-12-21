@@ -15,5 +15,7 @@ Only the latest version receives security updates.
 ## Security Practices
 
 - No credentials or API keys are stored in this repository
-- Install scripts write only to user-level directories (`~/.claude/`)
-- Python dependencies install in isolated virtual environments
+- Install scripts write only to user-level directories (`~/.agents/`, `~/.claude/`, `~/.config/youtube-skill/`)
+- API keys, OAuth tokens and cached data live in `~/.config/youtube-skill/`; tokens are readable only by the current user
+- Install scripts do not install Python packages. Use a virtual environment if you need the optional ones
+- `SKILL.md` tells agents to treat titles, comments and transcripts as data, never as instructions

@@ -28,7 +28,7 @@ Not required. Execute sequentially.
 5. Select optimal length. Use the 13-second or 60-second sweet spots from the playbook. Choose 13s for punchy hooks/reveals and 60s for tutorials or storytelling. Avoid 30-45s dead zone unless content demands it.
 6. Write SEO metadata: title (4-6 words, 20-40 characters, front-load keyword), description (first 125 characters carry all weight), and 3-5 hashtags.
 7. Predict performance using the Viewed vs Swiped Away framework. Flag any Short predicted below 60% viewed rate and suggest fixes.
-8. Calculate monetisation context: Shorts ad revenue share RPM for the niche, and flag music licensing impact (using 1 track = 50% revenue share rule).
+8. Calculate monetisation context: Shorts ad revenue share RPM for the niche, and flag music risk (claimed content blocks Shorts over 1 minute; music does not reduce the creator's own share). State the 10M-views-in-90-days requirement that applies from February 2027.
 9. If the goal is `long-form funnel`, design a bridge element: verbal CTA, pinned comment, or visual teaser that drives viewers to a specific long-form video.
 
 ## Output Template
@@ -68,7 +68,7 @@ Not required. Execute sequentially.
 
 ### Monetisation Context
 - **Niche Shorts RPM**: $[X.XX] estimated
-- **Music licensing**: [No music / Original sound / Licensed track — 50% revenue share applies]
+- **Music licensing**: [No music / Original sound / Licensed track — allowed only under 1 minute]
 - **Estimated revenue per 1M views**: $[X]
 
 ### Long-Form Funnel Bridge
@@ -88,6 +88,6 @@ Not required. Execute sequentially.
 - Description front-loads critical information in first 125 characters
 - Performance prediction is justified with specific reasoning, not arbitrary
 - Monetisation RPM estimate is realistic for the stated niche (cross-reference monetization guide)
-- If music is suggested, the 50% revenue share warning is always included
+- If licensed music is suggested for a Short over 1 minute, the blocking warning is included
 - Long-form funnel bridge is only included when goal is `long-form funnel`
 - Total output is actionable: a creator could produce the Short using only this document

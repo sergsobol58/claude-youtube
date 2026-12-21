@@ -1,9 +1,9 @@
 """
 Search YouTube for videos by topic or from a competitor channel.
 
-Uses YouTube Data API v3 search.list (100 units per call — use sparingly).
+Uses YouTube Data API v3 search.list (own limit: 100 calls per day).
 For competitor channel videos, prefer using the uploads playlist path via
-fetch_channel_data.py which costs only ~16 units instead of 100.
+fetch_channel_data.py, which does not use the search limit.
 
 Note: Private metrics (retention, CTR, revenue) are NOT accessible for
 competitor channels via any official API. Only public data is returned.
@@ -26,8 +26,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from utils.quota_tracker import check_quota, consume_quota
 from utils.youtube_auth import get_data_api_service
-
-TMP_DIR = Path.home() / ".claude" / ".tmp"
 
 
 def search_videos(service, query, channel_id=None, max_results=10,
@@ -66,7 +64,7 @@ def search_videos(service, query, channel_id=None, max_results=10,
         part="statistics,contentDetails",
         id=",".join(video_ids),
     ).execute()
-    consume_quota("videos.list", len(video_ids))
+    consume_quota("videos.list")
 
     stats_map = {}
     for v in stats_response.get("items", []):
@@ -158,21 +156,20 @@ def main():
     if not args.query and not args.channel_id:
         parser.error("Provide a search query or --channel-id")
 
-    # Quota check — search.list costs 100 units
+    # Quota check: search.list has its own bucket of 100 calls per day
     quota_status = check_quota("search.list")
     if not quota_status.get("can_execute", True):
         print(json.dumps({
             "error": quota_status["error"],
-            "suggestion": "Use fetch_channel_data.py instead (~16 units) "
+            "suggestion": "Use fetch_channel_data.py instead (no search calls) "
                           "if you just need a channel's recent videos.",
         }), file=sys.stderr)
         sys.exit(1)
 
-    remaining = quota_status.get("remaining", 10000)
-    if remaining < 200:
+    remaining = quota_status.get("remaining", 100)
+    if remaining <= 10:
         print(json.dumps({
-            "warning": f"Only {remaining} quota units remaining. "
-                       f"This search costs 100+ units. Proceed with caution.",
+            "warning": f"Only {remaining} search calls remaining today.",
         }), file=sys.stderr)
 
     # Build service

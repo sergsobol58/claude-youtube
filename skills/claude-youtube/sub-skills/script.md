@@ -13,11 +13,27 @@ This sub-skill generates a full video script engineered for maximum audience ret
 | Key points | Yes | Core information/arguments to cover (bullet list) |
 | Tone | No | Casual, professional, energetic, conversational (default: conversational) |
 | CTA goal | No | Subscribe, product, community, or custom (default: subscribe) |
+| Presentation | No | `on-camera` (default), or `faceless`: animation, screen recording or stock with voiceover, human or synthetic |
+| Author's view | No | 2-3 opinions, experiences or own measurements. Ask for them if missing |
 
 ## Reference Files
 
 - `references/retention-scripting-guide.md`
 - `references/algorithm-guide.md`
+
+## Facts and Original Input
+
+- **Facts**: list every number, date, quote and comparison in the Fact Log with a source you opened. Prefer primary sources: papers, official docs, release notes. If no source is found, cut the claim or mark it `[UNVERIFIED]`.
+- **Author's view**: YouTube does not monetize templated AI content without the creator's own insight. Mark at least two places as `[AUTHOR: ...]`. Fill them only with what the user supplied; never invent the user's opinions or experiences.
+
+## Faceless Mode
+
+When presentation is `faceless`:
+
+- Replace `[CAMERA CHANGE]` and `[B-ROLL CUE]` with `[SCENE: what is on screen and what moves]`. No gestures or pointing to camera
+- Give every sentence a visual that explains it. Change something on screen at least every 30 seconds
+- Write for text-to-speech: short sentences, one idea each, no parentheses. Add a Pronunciation table for acronyms and product names, and check them by listening or by transcribing the audio
+- Default to 6-10 minutes unless the user asks otherwise
 
 ## Parallel Agents
 
@@ -33,9 +49,10 @@ Not required. This skill runs as a single sequential workflow.
 6. **Write content blocks**: Each block opens with a pattern interrupt, delivers value, ends with a micro-summary and forward hook to the next section.
 7. **Insert pattern interrupts**: Place one every 60-90 seconds. Mark each with its type tag.
 8. **Place CTAs**: Soft mid-CTA at ~25%, hard CTA in outro.
-9. **Write outro**: Hard CTA, end screen cue, next video tease.
-10. **Annotate retention risks**: Scan the full script for drop-off danger zones. Mark each with a warning symbol and mitigation note.
-11. **Add pacing notes**: Insert editor directions throughout.
+9. **Verify facts**: complete the Fact Log and resolve every `[UNVERIFIED]` or `[AUTHOR: ...]` marker with the user before production.
+10. **Write outro**: Hard CTA, end screen cue, next video tease.
+11. **Annotate retention risks**: Scan the full script for drop-off danger zones. Mark each with a warning symbol and mitigation note.
+12. **Add pacing notes**: Insert editor directions throughout.
 
 ## Output Template
 
@@ -156,6 +173,18 @@ Not required. This skill runs as a single sequential workflow.
 | X:XX | ⚠️ High | [Description] | [Solution] |
 | X:XX | ⚠️ Medium | [Description] | [Solution] |
 
+## Fact Log
+
+| Claim in script | Source (URL) | Status |
+|-----------------|--------------|--------|
+| [Claim] | [Primary source] | [Verified / UNVERIFIED] |
+
+## Pronunciation (faceless with synthetic voice)
+
+| Written | Say |
+|---------|-----|
+| [vLLM] | [v L L M] |
+
 ## Editor Notes
 
 - [Pacing guidance for specific sections]
@@ -172,6 +201,9 @@ Not required. This skill runs as a single sequential workflow.
 - Every content block must end with both a micro-summary AND a forward hook
 - Mid-CTA must appear at approximately the 25% mark, not earlier
 - Retention re-hook must appear at approximately the 60% mark
+- Every factual claim appears in the Fact Log; nothing `[UNVERIFIED]` goes to production
+- At least two `[AUTHOR: ...]` points are present and filled only with the user's own input
+- In faceless mode, no cue assumes a person on screen
 - All production cue tags must use the exact bracket format: [CAMERA CHANGE], [B-ROLL CUE], [GRAPHIC], [SOUND EFFECT], [UNEXPECTED STAT]
 - At least 3 retention risk points must be identified and marked with mitigations
 - The script must read as natural spoken language, not written prose — short sentences, contractions, direct address

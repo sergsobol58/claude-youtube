@@ -45,6 +45,14 @@
 
 - "Repetitious content" renamed to **"Inauthentic content"** policy
 - Mass-produced / templated content risks losing monetization
+- AI use is allowed. AI content made from generic templates "without adding the creator's original, authentic insights or perspective" is not ([YouTube Help](https://support.google.com/youtube/answer/1311392))
+- The channel is reviewed as a whole, so one templated series can cost the whole channel its monetization
+- AI personas posing as human experts on finance, health, legal or political topics cannot monetize
+
+### From February 1, 2027
+
+- YPP members must accept updated terms in YouTube Studio by **January 31, 2027**
+- Earning from Shorts requires **10M qualified Shorts views in the last 90 days**, checked monthly ([YouTube Help](https://support.google.com/youtube/answer/12504220))
 
 ## AdSense RPM by Niche
 

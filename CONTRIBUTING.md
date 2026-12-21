@@ -32,7 +32,9 @@ bash install.sh
 
 ### Guidelines
 
-- All Python scripts should output JSON for Claude Code to parse
+- Keep instructions agent-neutral: Claude Code and Codex use the same files
+- All Python scripts should output JSON for the agent to parse
+- Run `python3 -m unittest discover -s tests` before submitting
 - Sub-skills are `.md` files in `sub-skills/`, not separate SKILL.md directories
 - SKILL.md must stay under 500 lines
 - Reference files should be focused and under 200 lines

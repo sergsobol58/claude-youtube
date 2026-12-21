@@ -2,7 +2,8 @@
 Fetch public channel data via YouTube Data API v3.
 
 Uses the uploads playlist path (channels.list → playlistItems.list → videos.list)
-to avoid expensive search.list calls. Total cost: ~16 units for channel + 10 videos.
+to avoid search.list, which is limited to 100 calls a day.
+Cost: about 4 units for a channel + up to 50 videos.
 
 Input: channel ID, handle (@username), or channel URL
 Output: JSON with channel stats and top N videos
@@ -22,10 +23,9 @@ from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from utils.paths import cache_dir, read_json, write_json
 from utils.quota_tracker import check_quota, consume_quota
 from utils.youtube_auth import get_data_api_service
-
-TMP_DIR = Path.home() / ".claude" / ".tmp"
 
 
 def parse_channel_input(raw):
@@ -123,7 +123,7 @@ def fetch_channel_info(service, channel_id):
 
 
 def fetch_recent_videos(service, uploads_playlist_id, max_results=10):
-    """Fetch recent videos via uploads playlist (cheaper than search.list)."""
+    """Fetch recent videos via uploads playlist (spares the search.list limit)."""
     # Step 1: Get video IDs from playlist
     video_ids = []
     next_page = None
@@ -160,7 +160,7 @@ def fetch_recent_videos(service, uploads_playlist_id, max_results=10):
             part="snippet,statistics,contentDetails",
             id=",".join(batch),
         ).execute()
-        consume_quota("videos.list", len(batch))
+        consume_quota("videos.list")
 
         for v in response.get("items", []):
             snippet = v.get("snippet", {})
@@ -192,7 +192,7 @@ def main():
     args = parser.parse_args()
 
     # Check quota before starting
-    estimated_cost = 2 + (args.videos // 50 + 1) * 2  # channels + playlist + videos
+    estimated_cost = 2 + -(-args.videos // 50) * 2  # channels + playlist + videos
     quota_check = check_quota("videos.list", estimated_cost)
     if not quota_check.get("can_execute", True):
         print(json.dumps({"error": quota_check["error"]}), file=sys.stderr)
@@ -202,11 +202,10 @@ def main():
     parsed = parse_channel_input(args.channel)
     cache_key = parsed["value"].replace("/", "_").replace("@", "")
     today = datetime.now().strftime("%Y-%m-%d")
-    cache_path = TMP_DIR / f"channel_{cache_key}_{today}.json"
+    cache_path = cache_dir() / f"channel_{cache_key}_{args.videos}_{today}.json"
 
-    if cache_path.exists() and not args.no_cache:
-        with open(cache_path) as f:
-            cached = json.load(f)
+    cached = None if args.no_cache else read_json(cache_path)
+    if cached:
         cached["_cached"] = True
         print(json.dumps(cached, indent=2))
         return
@@ -245,9 +244,7 @@ def main():
     }
 
     # Cache result
-    TMP_DIR.mkdir(parents=True, exist_ok=True)
-    with open(cache_path, "w") as f:
-        json.dump(result, f, indent=2)
+    write_json(cache_path, result)
 
     print(json.dumps(result, indent=2))
 

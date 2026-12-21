@@ -28,6 +28,7 @@
 ### Performance Data
 
 - **70-100 character titles** outperform shorter titles by **10-14%** (10xCreator, 3M+ videos analyzed)
+- **First 50 characters must work alone**: mobile cuts the rest. Go longer only when the extra words add information
 - **Numbers in titles** = +20-30% CTR
 - **Brackets** add useful context (e.g., `[2025 Update]`, `[Step-by-Step]`)
 
@@ -98,11 +99,11 @@
 
 | Context | Optimal Count | Max Before Ignored |
 |---------|--------------|-------------------|
-| Regular videos | 3-5 | 15 (exceeding = ALL ignored) |
+| Regular videos | 3-5 | 60 (exceeding = ALL ignored) |
 | Shorts | 1-5 | 60 total characters |
 
 - First 3 hashtags appear **above the video title**
-- Exceeding 15 hashtags causes YouTube to ignore ALL of them
+- Above 60 hashtags YouTube ignores all of them ([YouTube Help](https://support.google.com/youtube/answer/6390658)). Over-tagging can also get a video removed from search
 
 ---
 
@@ -176,7 +177,7 @@
 ## Key Constraints & Gotchas
 
 - **Mobile truncates titles at ~40-50 chars** -- if the keyword or hook isn't in that range, mobile viewers miss it
-- **Exceeding 15 hashtags causes ALL hashtags to be ignored** -- not just the extras
+- **Above 60 hashtags, ALL are ignored** -- 3-5 relevant ones are enough
 - **Tags are effectively dead** -- spending more than 30 seconds on them is wasted effort. Gemini reads video content directly `[2025]`
 - **Description keyword stuffing hurts** -- 2-4x keyword density in 200-350 words is the ceiling
 - **First 150-200 chars of description** are all viewers see before clicking "Show more" -- treat them as ad copy

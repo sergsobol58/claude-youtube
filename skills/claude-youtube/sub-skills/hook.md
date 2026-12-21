@@ -11,6 +11,7 @@ This sub-skill generates five distinct hook variants for a video's opening 30 se
 | Hook style preference | No | If creator wants to bias toward a specific style |
 | Channel size | No | Helps calibrate the decision guide (default: small) |
 | Video format | No | Long-form, Short, tutorial, commentary, etc. (default: long-form) |
+| Presentation | No | `on-camera` (default), or `faceless`: animation, screen recording or stock with voiceover, human or synthetic |
 
 ## Reference Files
 
@@ -170,6 +171,9 @@ Not required. This skill runs as a single sequential workflow.
 ```
 
 ## Quality Criteria
+
+- Claims, results and credentials in a hook must be true and supplied by the user or sourced. Never invent social proof or a personal story
+- In faceless mode, each hook states what is on screen in the first 3 seconds, and story hooks use a real event or a clearly hypothetical "imagine" scene
 
 - Each hook must be a complete, speakable 30-second script — approximately 75 words (65-85 acceptable range)
 - All five hook types must be represented: Shock/Contradiction, Problem-Agitation, Story-Open, Curiosity-Gap, Social Proof

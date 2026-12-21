@@ -143,8 +143,8 @@
 | Tool | Use Case |
 |------|----------|
 | `/youtube competitor` | Keyword, format and audience gap analysis with outlier detection |
-| `execution/fetch_channel_data.py` | Competitor channel stats and recent videos (~16 Data API units) |
-| `execution/search_competitor_videos.py --flag-outliers` | Flags videos at 3x+ channel average (100 Data API units per search) |
+| `execution/fetch_channel_data.py` | Competitor channel stats and recent videos (~4 Data API units) |
+| `execution/search_competitor_videos.py --flag-outliers` | Flags videos at 3x+ channel average (1 of 100 daily search calls) |
 | YouTube Analytics | "What your audience watches" report (own channel) |
 
 ## Integration Architecture
@@ -153,11 +153,11 @@
 
 | Data Type | API | Auth | Notes |
 |-----------|-----|------|-------|
-| Public data | Data API v3 | API key | **10K units/day** quota |
-| Search queries | Data API v3 | API key | **100 units** per search call |
+| Public data | Data API v3 | API key | **10K units/day**, list calls cost 1 unit each |
+| Search queries | Data API v3 | API key | Own limit: **100 search calls/day** |
 | Own analytics | Analytics API | OAuth | Channel owner only |
 | Bulk export | Reporting API | OAuth | Channel owner only |
-| Competitor public data | Data API v3 | API key | No private metrics |
+| Competitor public data | Data API v3, or `execution/fetch_public_data.py` | API key, or none | No private metrics |
 | Keyword trends | DataForSEO Google Trends | API key | `type: youtube` parameter |
 | SERP data | DataForSEO YouTube SERP API | API key | -- |
 | Transcripts | MCP servers | Varies | Third-party tools |
@@ -176,7 +176,7 @@
 - Playlists rank independently -- treat them as SEO assets, not just organization
 - "Hook-value bomb-CTA" structure for Shorts outperforms raw clips by 74%
 - No TikTok watermarks on any cross-posted content
-- Data API quota is 10K units/day; search costs 100 units per call (max 100 searches/day)
+- Data API: 10K units/day for most calls, plus a separate limit of 100 search calls/day
 - Competitor private analytics (retention, RPM, CTR) are never accessible
 - Updating old evergreen content can yield 106%+ traffic increase -- do not just publish and forget
 - Micro-niching can shrink audience 5x but increase revenue -- smaller is often better

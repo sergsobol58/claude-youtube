@@ -28,13 +28,13 @@ DataForSEO significantly enhances audit depth with live YouTube and keyword data
 4. **Keyword difficulty**: Run `dataforseo_labs_bulk_keyword_difficulty` on the channel's target keywords to assess if they're targeting achievable keywords for their authority level.
 5. **Competitor benchmarking**: Use `serp_youtube_organic_live_advanced` on the channel's core keywords to see who else ranks — identify if competitors are dominating the same keyword space.
 
-**Fallback:** If DataForSEO is unavailable, use `execution/fetch_channel_data.py` and WebSearch for competitive context.
+**Fallback:** If DataForSEO is unavailable, use `execution/fetch_channel_data.py`, or `execution/fetch_public_data.py channel` when there is no API key, plus web search for competitive context.
 
 **Efficiency:** Typical audit costs ~$0.04 (8-15 API calls). Use batch endpoints for keywords.
 
 ## Parallel Agent Architecture
 
-This skill MUST use 4 parallel agents. Launch all four simultaneously using the Agent tool. Do NOT run them sequentially.
+Use 4 parallel agents if the host supports them and permits it. Otherwise do the four audits in sequence; the output is the same.
 
 ### Agent A: Technical SEO Audit
 - **Loads**: `references/seo-playbook.md`
@@ -62,7 +62,7 @@ This skill MUST use 4 parallel agents. Launch all four simultaneously using the 
 
 ## Execution Steps
 
-1. **Collect channel data**: Run `execution/fetch_channel_data.py` with the provided channel URL/handle. Additionally, if DataForSEO is available, use `serp_youtube_video_info_live_advanced` on key videos for deeper metadata (tags, engagement, category). Capture channel metadata, recent video list, and available public metrics.
+1. **Collect channel data**: Run `execution/fetch_channel_data.py` with the provided channel URL/handle (without an API key: `execution/fetch_public_data.py channel`). Additionally, if DataForSEO is available, use `serp_youtube_video_info_live_advanced` on key videos for deeper metadata (tags, engagement, category). Capture channel metadata, recent video list, and available public metrics.
 2. **Detect channel type**: From the collected data and stated niche, determine the channel archetype. Load the matching template from `templates/` for context-aware benchmarking.
 3. **Launch 4 parallel agents**: Each agent receives the collected channel data plus its specific reference file. All four run simultaneously.
 4. **Synthesize results**: Once all agents return, merge their findings into the unified output format below. Resolve any conflicting recommendations by prioritizing impact on the stated primary goal.

@@ -53,7 +53,7 @@ Source: Focus Digital, December 2025 `[2025]`
 
 | Rule | Specification |
 |------|--------------|
-| Text overlay | 5 words max (ideally 3) |
+| Text overlay | 3 words max |
 | Color palette | 2-3 primary colors for brand consistency |
 | Viewer decision time | Less than 1 second |
 | Custom thumbnail usage | 90% of top-performing videos (YouTube Creator Academy) |
@@ -70,7 +70,7 @@ Source: Focus Digital, December 2025 `[2025]`
 | Recommended resolution | 1920x1080 (optimized for TV) |
 | Aspect ratio | 16:9 |
 | File formats | JPG, PNG, GIF, BMP |
-| Max file size | 2MB |
+| Max file size | 50MB via the Data API (raised from 2MB, Sep 2026) |
 
 ---
 
@@ -80,12 +80,12 @@ Available through YouTube Studio (rolled out mid-2024)
 
 | Feature | Detail |
 |---------|--------|
-| Max variants | Up to 3 thumbnails |
-| Optimization metric | Watch time share (not just CTR) |
+| Max variants | Up to 3 titles, thumbnails, or title + thumbnail pairs |
+| Optimization metric | Watch time. The highest-watch-time option wins, not the highest CTR |
 | Test duration | Up to 2 weeks |
 | Result categories | Winner / Same / Inconclusive |
 | Platform | Desktop-only setup |
-| Restrictions | Not available for Shorts or kids content |
+| Restrictions | Needs advanced features. Not for Shorts, scheduled lives, Premieres, private, kids or mature content |
 
 ### Impact Data
 
@@ -161,7 +161,7 @@ Available through YouTube Studio (rolled out mid-2024)
 
 Source: MrBeast methodology (validated at 100M+ views/video scale)
 
-- **Titles under 50 characters** -- longer titles get cut off with "..." on mobile, killing curiosity
+- **Hook within the first 50 characters** -- longer titles get cut off with "..." on mobile, so the visible part must work alone
 - **Spark intense curiosity** -- the thumbnail should be so interesting a viewer would "lie awake wondering what happened" if they didn't click
 - **Auto-play adaptation** -- because videos auto-play on the homepage (2025+), the first 5 seconds of video are now an extension of the thumbnail. Design thumbnails that create a visual question the video's opening answers.
 - **Outlier-driven A/B testing** -- study thumbnail A/B tests from successful creators in your niche to see exactly what visual layouts and concepts drive clicks. Data beats intuition.
@@ -175,7 +175,7 @@ Source: MrBeast methodology (validated at 100M+ views/video scale)
 - **A/B testing optimizes for watch time share, not CTR** -- a lower-CTR thumbnail can win if it attracts viewers who watch longer
 - **Desktop-only A/B setup** -- you cannot A/B test thumbnails for Shorts or kids content
 - **0.5% CTR difference matters** at scale -- do not dismiss small A/B test margins on high-impression videos
-- **Exceeding 5 words on thumbnail text** reduces readability at mobile sizes where 70%+ of views occur
+- **Exceeding 3 words on thumbnail text** reduces readability at mobile sizes where 70%+ of views occur
 - **Pornographic thumbnails cause immediate channel termination** -- no warning, no strike, no appeal
 - **Clickbait suppression is now AI-enforced** `[2025]` -- Gemini compares thumbnail/title claims against actual video content
 - **Face thumbnails require strong emotion** -- a neutral face performs worse than no face at all
