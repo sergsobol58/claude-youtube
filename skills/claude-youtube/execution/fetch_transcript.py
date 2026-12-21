@@ -1,10 +1,8 @@
 """
-Fetch video transcript/captions via multiple fallback methods.
+Fetch a video transcript with yt-dlp.
 
-Cascade:
-  1. YouTube Data API v3 captions (requires OAuth for own videos)
-  2. yt-dlp auto-subtitle extraction (if installed)
-  3. Graceful failure with instructions
+Uses yt-dlp (manual subtitles first, then auto-generated), and explains what
+to do if none are found.
 
 Input: video ID or URL
 Output: JSON with transcript text, timestamps, language
@@ -27,29 +25,22 @@ from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from utils.quota_tracker import consume_quota
-
-TMP_DIR = Path.home() / ".claude" / ".tmp"
+from utils.paths import cache_dir, read_json, write_json
 
 
 def parse_video_id(raw):
-    """Extract video ID from URL or direct ID input."""
+    """Extract the 11-character video ID from an ID or URL. None if invalid."""
     raw = raw.strip()
 
     # Direct video ID (11 characters)
     if re.match(r"^[\w-]{11}$", raw):
         return raw
 
-    # URL patterns
-    patterns = [
-        r"(?:youtube\.com/watch\?v=|youtu\.be/|youtube\.com/shorts/)([\w-]{11})",
-    ]
-    for pattern in patterns:
-        match = re.search(pattern, raw)
-        if match:
-            return match.group(1)
-
-    return raw  # Return as-is, let the API validate
+    # watch?...v=ID in any position, youtu.be/ID, /shorts/ID, /live/ID, /embed/ID
+    match = re.search(
+        r"(?:youtu\.be/|youtube(?:-nocookie)?\.com/"
+        r"(?:watch\?(?:[^#\s]*&)?v=|shorts/|live/|embed/))([\w-]{11})(?![\w-])", raw)
+    return match.group(1) if match else None
 
 
 def fetch_via_ytdlp(video_id, lang="en"):
@@ -65,7 +56,9 @@ def fetch_via_ytdlp(video_id, lang="en"):
 
         cmd = [
             ytdlp,
+            "--ignore-config",
             "--skip-download",
+            "--write-sub",
             "--write-auto-sub",
             "--sub-lang", lang,
             "--sub-format", "vtt",
@@ -185,6 +178,12 @@ def segments_to_text(segments):
     return " ".join(seg["text"] for seg in segments)
 
 
+def select_format(result, fmt):
+    """Keep only the requested part of a full transcript result."""
+    drop = {"text": "segments", "segments": "text"}.get(fmt)
+    return {k: v for k, v in result.items() if k != drop}
+
+
 def main():
     parser = argparse.ArgumentParser(description="Fetch YouTube video transcript")
     parser.add_argument("video", help="Video ID or URL")
@@ -195,16 +194,18 @@ def main():
     args = parser.parse_args()
 
     video_id = parse_video_id(args.video)
+    if not video_id or not re.fullmatch(r"[A-Za-z0-9-]+", args.lang):
+        print(json.dumps({"error": "Invalid video ID/URL or language code",
+                          "video": args.video, "lang": args.lang}), file=sys.stderr)
+        sys.exit(1)
 
     # Check cache
-    TMP_DIR.mkdir(parents=True, exist_ok=True)
-    cache_path = TMP_DIR / f"transcript_{video_id}_{args.lang}.json"
+    cache_path = cache_dir() / f"transcript_v2_{video_id}_{args.lang}.json"
 
-    if cache_path.exists():
-        with open(cache_path) as f:
-            cached = json.load(f)
+    cached = read_json(cache_path)
+    if cached:
         cached["_cached"] = True
-        print(json.dumps(cached, indent=2))
+        print(json.dumps(select_format(cached, args.format), indent=2))
         return
 
     # Try yt-dlp (most reliable for public videos, no API quota cost)
@@ -217,18 +218,14 @@ def main():
             "method": "yt-dlp",
             "segment_count": len(segments),
             "fetched_at": datetime.now().isoformat(),
+            "segments": segments,
+            "text": segments_to_text(segments),
         }
 
-        if args.format in ("segments", "both"):
-            result["segments"] = segments
-        if args.format in ("text", "both"):
-            result["text"] = segments_to_text(segments)
+        # Cache everything; --format only filters what is printed
+        write_json(cache_path, result)
 
-        # Cache
-        with open(cache_path, "w") as f:
-            json.dump(result, f, indent=2)
-
-        print(json.dumps(result, indent=2))
+        print(json.dumps(select_format(result, args.format), indent=2))
         return
 
     # All methods failed
@@ -242,7 +239,6 @@ def main():
             "Install yt-dlp: pip install yt-dlp",
             "Check if the video has captions enabled",
             "Try a different language with --lang",
-            "For private videos, ensure OAuth is configured",
         ],
     }, indent=2), file=sys.stderr)
     sys.exit(1)

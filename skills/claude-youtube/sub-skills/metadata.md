@@ -11,6 +11,7 @@ This sub-skill generates a complete, copy-paste-ready upload metadata package fo
 - **Target keyword** (string): primary keyword the video should rank for
 - **Video duration** (optional): total length for card/end screen timing calculations
 - **Chapter timestamps** (optional): existing chapter markers to refine
+- **AI use** (string): what was made with AI (script, voice, visuals), if anything. Ask if unknown
 
 ## Reference Files to Load
 
@@ -41,7 +42,7 @@ Not required. Execute sequentially.
 5. Generate 10-15 tags in priority order. Start with the exact target keyword, then variations, then broader topic tags. Total tag string must be under 500 characters.
 6. Select 3-5 hashtags. Lead with the most specific, end with the broadest.
 7. Format chapters starting at 0:00 with a minimum of 3 chapters. If timestamps were provided, refine them. If not, create placeholder chapters based on the content summary.
-8. Write a one-line thumbnail brief covering: subject/focal point, emotion/expression, text overlay (max 3-4 words), and dominant colour scheme.
+8. Write a one-line thumbnail brief covering: subject/focal point, emotion/expression, text overlay (max 3 words), and dominant colour scheme.
 9. Plan cards and end screens. Place cards at approximately 20% and 70% of video length. Recommend which video to link (related content or series next). Design end screen for the final 20 seconds with video suggestion and subscribe element.
 10. Recommend publish settings: optimal day/time for the niche, audience setting (made for kids or not), category, and language.
 11. Compile the pre-publish SEO checklist.
@@ -134,7 +135,7 @@ ABOUT THIS CHANNEL:
 
 > **Subject**: [Who/what is the focal point]
 > **Emotion**: [Expression or mood]
-> **Text overlay**: [3-4 words max]
+> **Text overlay**: [3 words max]
 > **Dominant colours**: [2-3 colours, high contrast]
 > **Composition**: [Left/right/center weighted, rule of thirds note]
 
@@ -166,6 +167,7 @@ ABOUT THIS CHANNEL:
 | Publish day | [Day] | [Why — niche audience behaviour] |
 | Publish time | [HH:MM timezone] | [Why — peak audience activity] |
 | Audience | [Not made for kids / Made for kids] | |
+| AI use | [Yes / No] | [Why, per the rule below] |
 | Category | [Category] | |
 | Language | [Language] | |
 | Visibility | [Public / Unlisted / Scheduled] | |
@@ -187,9 +189,20 @@ ABOUT THIS CHANNEL:
 - [ ] End screen has video suggestion + subscribe element
 - [ ] Subtitles/captions uploaded or auto-generated reviewed
 - [ ] Audience setting correct (kids/not kids)
+- [ ] "AI use" answered in Studio (Attributes)
+- [ ] Sources for factual claims listed in the description
 - [ ] Video category selected
 - [ ] Verbal CTA matches end screen timing
 ````
+
+## AI Use Disclosure
+
+Source: [YouTube Help](https://support.google.com/youtube/answer/14328491)
+
+- **Yes is required** when content is realistic and was generated or meaningfully altered with AI: a realistic scene that did not happen, or a real person shown saying or doing something they did not
+- **Not required** for AI help with scripts, titles, thumbnails or infographics, clearly unrealistic animation, or a clone of the creator's own voice for voiceover
+- **Generic synthetic voice**: not settled by the examples checked. Recommend Yes as the cautious choice and let the user decide
+- Disclosure alone does not limit audience or earnings. Repeated non-disclosure can lead to removal or YPP suspension
 
 ## Quality Criteria
 

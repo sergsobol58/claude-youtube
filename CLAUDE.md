@@ -2,11 +2,11 @@
 
 ## Project Overview
 
-This repository contains **Claude YouTube**, a Claude Code skill for YouTube creators.
+This repository contains **Claude YouTube**, a skill for YouTube creators that runs in Claude Code and Codex.
 It covers channel audits, video SEO, retention-engineered scripts, hook writing, thumbnail
 briefs, content strategy, Shorts optimization, analytics, monetization, competitor research,
 and cross-platform repurposing. 14 sub-skills, 9 reference guides, 9 channel templates,
-and 6 execution scripts.
+and the execution scripts.
 
 ## Architecture
 
@@ -21,8 +21,9 @@ claude-youtube/
       repurpose.md, monetize.md, competitor.md, metadata.md, ideate.md
     references/                      # 9 on-demand knowledge guides
     templates/                       # 9 channel type templates
-    execution/                       # 6 Python scripts
+    execution/                       # Python scripts
       fetch_channel_data.py         # YouTube Data API v3 channel stats
+      fetch_public_data.py          # Channel, search, comments via yt-dlp, no API key
       fetch_transcript.py           # Video transcript extraction
       fetch_video_analytics.py      # Analytics data retrieval
       search_competitor_videos.py   # Competitor video search
@@ -44,7 +45,7 @@ claude-youtube/
 | `/youtube analyze` | Analytics interpretation and priority actions |
 | `/youtube repurpose` | Cross-platform content package |
 | `/youtube monetize` | Revenue strategy across 7 streams |
-| `/youtube competitor` | Competitor analysis with parallel agents |
+| `/youtube competitor` | Competitor analysis in 4 parts |
 | `/youtube metadata` | Copy-paste-ready upload package |
 | `/youtube ideate` | 10 ranked video ideas with keyword analysis |
 
@@ -55,3 +56,6 @@ claude-youtube/
 - Reference files should be focused and under 200 lines
 - Python scripts in `execution/` must have docstrings and CLI interface
 - Follow kebab-case naming for directories
+- Keep instructions agent-neutral: name capabilities, not one product's tools
+- Check YouTube limits and policy against official docs, and link the source
+- Run `python3 -m unittest discover -s tests` after changing anything

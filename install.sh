@@ -1,40 +1,59 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Claude YouTube Installer
+# Installs the youtube skill once and shares it between Codex and Claude Code:
+#   ~/.agents/skills/youtube   the files (Codex reads this folder)
+#   ~/.claude/skills/youtube   a symlink to them (Claude Code reads this one)
+#
+# Run it from a checkout to install that checkout, or on its own to download.
+
+REPO_URL="${YOUTUBE_SKILL_REPO:-https://github.com/sergsobol58/claude-youtube}"
+SHARED="${HOME}/.agents/skills/youtube"
+CLAUDE="${HOME}/.claude/skills/youtube"
+BACKUPS="${HOME}/.config/youtube-skill/backups"
+TEMP_DIR=""
+
+cleanup() { if [ -n "${TEMP_DIR}" ]; then rm -rf "${TEMP_DIR}"; fi; }
+trap cleanup EXIT
+
+# Move an existing copy out of the skill folders, so it is neither lost nor
+# listed as a second skill. A symlink is only a pointer, so it is just removed.
+set_aside() {
+    if [ -L "$1" ]; then
+        rm "$1"
+    elif [ -e "$1" ]; then
+        mkdir -p "${BACKUPS}"
+        local dest
+        dest="$(mktemp -d "${BACKUPS}/$(date +%Y%m%d-%H%M%S)-XXXX")"
+        mv "$1" "${dest}/youtube"
+        echo "Previous copy saved to ${dest}/youtube"
+    fi
+}
 
 main() {
-    SKILL_DIR="${HOME}/.claude/skills/youtube"
-    REPO_URL="https://github.com/AgriciDaniel/claude-youtube"
+    local here src
+    here="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" && pwd)"
+    if [ -f "${here}/skills/claude-youtube/SKILL.md" ]; then
+        src="${here}/skills/claude-youtube"
+    else
+        command -v git >/dev/null 2>&1 || { echo "Error: git is required."; exit 1; }
+        TEMP_DIR="$(mktemp -d)"
+        echo "Downloading ${REPO_URL}..."
+        git clone --quiet --depth 1 "${REPO_URL}" "${TEMP_DIR}/repo"
+        src="${TEMP_DIR}/repo/skills/claude-youtube"
+    fi
 
-    echo "=== Installing claude-youtube ==="
-    echo ""
+    mkdir -p "$(dirname "${SHARED}")" "$(dirname "${CLAUDE}")"
+    set_aside "${SHARED}"
+    set_aside "${CLAUDE}"
+    cp -R "${src}" "${SHARED}"
+    find "${SHARED}" -name '__pycache__' -type d -prune -exec rm -rf {} +
+    ln -s "../../.agents/skills/youtube" "${CLAUDE}"
 
-    # Check prerequisites
-    command -v git >/dev/null 2>&1 || { echo "Error: git is required but not installed."; exit 1; }
-
-    # Create directories
-    mkdir -p "${SKILL_DIR}"
-
-    # Clone to temp directory
-    TEMP_DIR=$(mktemp -d)
-    trap "rm -rf ${TEMP_DIR}" EXIT
-
-    echo "Downloading claude-youtube..."
-    git clone --depth 1 "${REPO_URL}" "${TEMP_DIR}/claude-youtube" 2>/dev/null
-
-    # Copy skill files
-    echo "Installing skill files..."
-    cp -r "${TEMP_DIR}/claude-youtube/skills/claude-youtube/"* "${SKILL_DIR}/"
-
-    echo ""
-    echo "claude-youtube installed successfully!"
-    echo ""
-    echo "Usage:"
-    echo "  1. Start Claude Code:  claude"
-    echo "  2. Run commands:       /youtube audit"
-    echo ""
-    echo "To uninstall: curl -fsSL ${REPO_URL}/raw/main/uninstall.sh | bash"
+    echo "Installed: ${SHARED}"
+    echo "  Claude Code:  /youtube audit"
+    echo "  Codex:        \$youtube audit"
+    echo "Restart either app if the skill does not appear."
 }
 
 main "$@"

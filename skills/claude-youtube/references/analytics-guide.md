@@ -33,6 +33,11 @@
 - **Total views without retention context**
 - **Likes in isolation**
 
+### View Count Changes to Allow For
+
+- **March 2025**: every Shorts playback counts as a view. Compare Shorts by `engagedViews`
+- **November 16, 2026**: public view counts include **co-views** (several people watching one TV). Engaged views, earnings and YPP eligibility do not. Do not read a rise across this date as growth without checking engaged views
+
 ## Impressions Funnel
 
 | Phase | CTR Range | Meaning |
@@ -175,7 +180,7 @@
 - Bulk CSV exports
 - **24-hour** granularity
 - **60-day** data availability window
-- `channel_reach_basic_a1` report: thumbnail impressions and CTR
+- `channel_reach_basic_a1` report: thumbnail impressions and CTR (these are **not** Analytics API metrics)
 
 ---
 

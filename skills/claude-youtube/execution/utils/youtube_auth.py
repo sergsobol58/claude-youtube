@@ -16,9 +16,12 @@ import os
 import sys
 from pathlib import Path
 
-TMP_DIR = Path.home() / ".claude" / ".tmp"
-TOKEN_PATH = TMP_DIR / "youtube_oauth_token.json"
-CLIENT_SECRETS_PATH = Path.home() / ".claude" / "youtube_client_secrets.json"
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from utils.paths import (client_secrets_path, credentials_path, read_json,
+                         token_path, write_private)
+
+TOKEN_PATH = token_path()
+CLIENT_SECRETS_PATH = client_secrets_path()
 
 
 def get_api_key():
@@ -27,15 +30,8 @@ def get_api_key():
     if key:
         return key
 
-    config_path = Path.home() / ".claude" / "youtube-credentials.json"
-    if config_path.exists():
-        with open(config_path) as f:
-            data = json.load(f)
-            key = data.get("api_key")
-            if key:
-                return key
-
-    return None
+    data = read_json(credentials_path())
+    return data.get("api_key") if isinstance(data, dict) else None
 
 
 def get_data_api_service(api_key=None):
@@ -56,7 +52,7 @@ def get_data_api_service(api_key=None):
             "error": "YouTube API key not found",
             "fix": (
                 "Set YOUTUBE_API_KEY environment variable or add to "
-                "~/.claude/youtube-credentials.json as {\"api_key\": \"YOUR_KEY\"}. "
+                f"{credentials_path()} as {{\"api_key\": \"YOUR_KEY\"}}. "
                 "Get a key at https://console.cloud.google.com/apis/credentials"
             ),
         }
@@ -87,7 +83,6 @@ def get_oauth_service(scopes=None):
             "https://www.googleapis.com/auth/youtube.readonly",
         ]
 
-    TMP_DIR.mkdir(parents=True, exist_ok=True)
     creds = None
 
     if TOKEN_PATH.exists():
@@ -99,8 +94,7 @@ def get_oauth_service(scopes=None):
     if creds and creds.expired and creds.refresh_token:
         try:
             creds.refresh(Request())
-            with open(TOKEN_PATH, "w") as f:
-                f.write(creds.to_json())
+            write_private(TOKEN_PATH, creds.to_json())
         except Exception:
             creds = None
 
@@ -120,8 +114,7 @@ def get_oauth_service(scopes=None):
                 str(CLIENT_SECRETS_PATH), scopes
             )
             creds = flow.run_local_server(port=0)
-            with open(TOKEN_PATH, "w") as f:
-                f.write(creds.to_json())
+            write_private(TOKEN_PATH, creds.to_json())
         except Exception as e:
             return None, {"error": f"OAuth flow failed: {e}"}
 
@@ -140,7 +133,7 @@ def check_auth(auth_type):
             masked = key[:4] + "..." + key[-4:]
             return {"status": "ok", "type": "api_key", "key": masked}
         return {"status": "missing", "type": "api_key",
-                "fix": "Set YOUTUBE_API_KEY env var or add to ~/.claude/youtube-credentials.json"}
+                "fix": f"Set YOUTUBE_API_KEY env var or add to {credentials_path()}"}
 
     elif auth_type == "oauth":
         if TOKEN_PATH.exists():

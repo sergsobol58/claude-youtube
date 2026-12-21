@@ -62,7 +62,7 @@
 - Optimal title: **4-6 words, 20-40 characters**
 - Use **3-5 hashtags**
 - First **125 characters** of description shown in previews
-- Thumbnails irrelevant in feed (Shorts auto-play)
+- Thumbnails do not matter in the feed (Shorts auto-play), but custom Shorts thumbnails exist since Nov 2026 and can show in search and on the channel page
 - Shorts appear in **YouTube Search AND Google mobile** results
 
 ## Impact on Long-Form
@@ -81,18 +81,21 @@
 
 ### Revenue Flow
 
-1. Revenue pooling across all Shorts
-2. Music licensing allocation deducted
-3. Distributed by engaged view share
-4. Creator keeps **45%**
+1. Shorts Feed ad revenue is pooled each month
+2. Music costs are taken out of the revenue going into the shared Creator Pool
+3. The pool is split by each creator's share of engaged views, per country
+4. Creator keeps **45%** of that allocation, with or without music
 
-### Music Track Impact on Revenue
+### Music and Your Revenue
 
-| Tracks Used | Creator Revenue Share |
-|-------------|----------------------|
-| No music | 100% of pool allocation |
-| 1 track | 50% |
-| 2 tracks | 33% |
+- Using music does **not** cut your own share: "Your allocation from the Creator Pool is not affected by your use of a music track" ([YouTube Help](https://support.google.com/youtube/answer/12504220))
+- The 1/2 and 1/3 splits apply to what enters the **shared pool**, not to the individual creator
+- The real music risk: Shorts **over 1 minute** with claimed content are blocked and cannot earn
+
+### From February 1, 2027
+
+- A share of Shorts ad revenue and Premium revenue requires **10M qualified Shorts views in the last 90 days**, checked for every month ([YouTube Help](https://support.google.com/youtube/answer/12504220))
+- For most small channels, treat Shorts as discovery, not income
 
 ### RPM Ranges
 
@@ -147,7 +150,7 @@
 - No TikTok watermarks -- algorithm suppresses them
 - March 2025 view counting change inflates totals ~30%; use **Engaged Views** for accuracy
 - September 2025 freshness decay: Shorts lose algorithmic push after ~28-30 days
-- Revenue is pooled, not per-video -- music tracks directly reduce your share
+- Revenue is pooled, not per-video -- music does not reduce your own share
 - 10% audience overlap means Shorts and long-form serve mostly **different audiences**
 - Hook must land in 1-3 seconds; visual changes every 3 seconds minimum
 - Title truncation at ~40 chars -- front-load keywords

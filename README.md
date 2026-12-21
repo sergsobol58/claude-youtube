@@ -2,21 +2,21 @@
 
 > **Status: Beta** -- Actively developed. Core functionality is complete and tested. Breaking changes may occur before v1.0.
 
-A comprehensive [Claude Code](https://claude.com/claude-code) skill for YouTube creators. Covers channel audits, video SEO, retention-engineered scripts, hook writing, thumbnail briefs, content strategy, content calendars, Shorts optimization, analytics interpretation, monetization planning, competitor research, cross-platform repurposing, upload metadata packages, and data-driven video idea generation.
+A comprehensive skill for [Claude Code](https://claude.com/claude-code) and [Codex](https://developers.openai.com/codex) for YouTube creators. Covers channel audits, video SEO, retention-engineered scripts, hook writing, thumbnail briefs, content strategy, content calendars, Shorts optimization, analytics interpretation, monetization planning, competitor research, cross-platform repurposing, upload metadata packages, and data-driven video idea generation.
 
-**39 files** | **5,300+ lines of markdown** | **1,300+ lines of Python** | **14 sub-skills** | **9 reference guides** | **9 channel templates** | **6 execution scripts**
+**14 sub-skills** | **9 reference guides** | **9 channel templates** | **Works in Claude Code and Codex**
 
 ---
 
 ## What It Does
 
-claude-youtube turns Claude Code into a YouTube growth consultant. Instead of generic advice, every recommendation is grounded in platform-specific benchmarks, algorithm mechanics, and data from your actual channel.
+claude-youtube turns your coding agent into a YouTube growth consultant. Instead of generic advice, every recommendation is grounded in platform-specific benchmarks, algorithm mechanics, and data from your actual channel.
 
 ### 14 Commands
 
 | Command | What It Does |
 |---------|-------------|
-| `/youtube audit` | Full channel health audit across 4 dimensions (SEO, performance, content, monetization) with parallel agents |
+| `/youtube audit` | Full channel health audit across 4 dimensions (SEO, performance, content, monetization) |
 | `/youtube seo` | Video SEO package: 3 title variants, full description, tags, chapters, hashtags, VideoObject schema |
 | `/youtube script` | Retention-engineered script with hook/intro/content blocks, pattern interrupts every 60-90s, and CTA placement |
 | `/youtube hook` | 5 hook variants (shock, problem-agitation, story, curiosity-gap, social proof) with drop-off risk ratings |
@@ -27,7 +27,7 @@ claude-youtube turns Claude Code into a YouTube growth consultant. Instead of ge
 | `/youtube analyze` | Analytics interpretation: funnel diagnosis, retention graph classification, traffic source health, priority actions |
 | `/youtube repurpose` | Cross-platform package: Shorts clips, blog outline, LinkedIn post, X thread, email, podcast outline, community post |
 | `/youtube monetize` | Revenue strategy across 7 streams, brand deal rate card, external funnel design, 90-day activation plan |
-| `/youtube competitor` | Competitor analysis with 4 parallel agents: top videos, keyword gaps, format gaps, audience gaps |
+| `/youtube competitor` | Competitor analysis in 4 parts: top videos, keyword gaps, format gaps, audience gaps |
 | `/youtube metadata` | Copy-paste-ready upload package: titles, description, tags, chapters, cards, end screens, publish settings |
 | `/youtube ideate` | 10 ranked video ideas with keyword analysis, hook angles, thumbnail concepts, and revenue potential |
 
@@ -58,12 +58,13 @@ skills/claude-youtube/
     education-channel.md, entertainment-channel.md, tutorial-channel.md,
     vlog-channel.md, review-channel.md, commentary-channel.md,
     niche-authority-channel.md, personal-brand-channel.md, shorts-first-channel.md
-  execution/                        # 6 Python scripts for YouTube API integration
-    fetch_channel_data.py           # Channel stats + recent videos (~16 quota units)
+  execution/                        # Python scripts for YouTube data
+    fetch_channel_data.py           # Channel stats + recent videos (~4 quota units)
     fetch_video_analytics.py        # Private analytics via OAuth
-    search_competitor_videos.py     # Competitor video search (100 units/search)
+    search_competitor_videos.py     # Competitor video search (100 searches/day)
+    fetch_public_data.py            # Channel, search, comments via yt-dlp, no API key
     fetch_transcript.py             # Transcript extraction via yt-dlp
-    utils/quota_tracker.py          # 10K unit/day quota management
+    utils/quota_tracker.py          # Daily API limits
     utils/youtube_auth.py           # API key + OAuth 2.0 handler
 ```
 
@@ -79,25 +80,24 @@ skills/claude-youtube/
 
 ## Installation
 
-### Prerequisites
-
-- [Claude Code](https://claude.com/claude-code) CLI installed and configured
-
-### Quick Install
-
-Clone this repo into your Claude Code skills directory:
-
 ```bash
-git clone https://github.com/AgriciDaniel/claude-youtube.git
-cp -r claude-youtube/skills/claude-youtube ~/.claude/skills/claude-youtube
+git clone https://github.com/sergsobol58/claude-youtube.git
+cd claude-youtube
+bash install.sh        # Windows: ./install.ps1
 ```
 
-Or symlink for development:
+On macOS and Linux the files go to `~/.agents/skills/youtube`, which Codex reads, and `~/.claude/skills/youtube` links to them for Claude Code. An existing copy is moved to `~/.config/youtube-skill/backups` first. Windows gets two copies. To update, pull and run the installer again.
 
-```bash
-git clone https://github.com/AgriciDaniel/claude-youtube.git ~/claude-youtube
-ln -s ~/claude-youtube/skills/claude-youtube ~/.claude/skills/claude-youtube
-```
+| Agent | How to run a command |
+|-------|----------------------|
+| Claude Code | `/youtube audit` |
+| Codex | `$youtube audit` |
+
+Scripts need network access. Codex may ask you to approve it.
+
+### Optional: yt-dlp (public data without an API key)
+
+`pip install -U yt-dlp` enables transcripts and `execution/fetch_public_data.py`: channel statistics, search and comments.
 
 ### Optional: YouTube API (for live channel data)
 
@@ -108,13 +108,14 @@ The skill works without API credentials by accepting manual data input. For auto
    ```bash
    export YOUTUBE_API_KEY="your-api-key-here"
    ```
+   Or save `{"api_key": "..."}` in `~/.config/youtube-skill/credentials.json`. Files saved under `~/.claude` by older versions still work
 3. For private analytics (own channel), set up OAuth 2.0 credentials
 
 ### Optional: DataForSEO MCP (for live keyword/trend data)
 
 When configured, the skill uses live data for keyword research, YouTube SERP analysis, trend intelligence, and competitive research. Without it, the skill falls back to WebSearch.
 
-Add to `~/.claude/settings.json` under `mcpServers`:
+Add it to your agent's MCP settings. Claude Code uses this JSON form:
 
 ```json
 {
@@ -152,7 +153,7 @@ When configured, the `/youtube thumbnail` command generates actual thumbnail ima
 
 ## Usage
 
-After installation, use any command in Claude Code:
+After installation, use any command in Claude Code (in Codex, write `$youtube` instead of `/youtube`):
 
 ```
 > /youtube audit
@@ -196,8 +197,9 @@ Data points tagged with `[2025]` reflect 2024-2025 platform changes.
 
 | Requirement | Required | Notes |
 |-------------|----------|-------|
-| Claude Code | Yes | Core dependency |
+| Claude Code or Codex | Yes | Either one |
 | Python 3.8+ | For execution scripts | Not needed if providing data manually |
+| yt-dlp | No | Transcripts, and public data without an API key |
 | YouTube API key | No | Enables automated channel data fetching |
 | DataForSEO MCP | No | Enables live keyword/trend data |
 | NanoBanana MCP | No | Enables AI thumbnail generation |
@@ -206,13 +208,13 @@ Data points tagged with `[2025]` reflect 2024-2025 platform changes.
 
 ## Contributing
 
-This project is in beta. Issues, bug reports, and feature suggestions are welcome via [GitHub Issues](https://github.com/AgriciDaniel/claude-youtube/issues).
+This project is in beta. Issues, bug reports, and feature suggestions are welcome via [GitHub Issues](https://github.com/sergsobol58/claude-youtube/issues).
 
 ---
 
 ## License
 
-MIT License. See [LICENSE](LICENSE) for details.
+MIT License. See [LICENSE](LICENSE) for details. Based on [AgriciDaniel/claude-youtube](https://github.com/AgriciDaniel/claude-youtube).
 
 ---
 

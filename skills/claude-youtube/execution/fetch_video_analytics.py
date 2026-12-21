@@ -5,7 +5,10 @@ Requires OAuth 2.0 authentication. Can ONLY access analytics for channels
 you own or manage. Competitor analytics are NOT accessible via any official API.
 
 Input: video ID(s), optional date range and metric list
-Output: JSON with views, watch time, AVD, CTR, impressions, subs gained, etc.
+Output: JSON with views, watch time, AVD, average % viewed, subs gained, etc.
+
+Thumbnail impressions and CTR are not Analytics API metrics. Read them in
+YouTube Studio (Reach tab) or the Reporting API report channel_reach_basic_a1.
 
 Usage:
     python execution/fetch_video_analytics.py VIDEO_ID
@@ -20,14 +23,15 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from utils.paths import token_path as get_token_path
 from utils.youtube_auth import get_oauth_service
 
 DEFAULT_METRICS = [
     "views",
     "estimatedMinutesWatched",
+    "engagedViews",
     "averageViewDuration",
-    "impressions",
-    "impressionClickThroughRate",
+    "averageViewPercentage",
     "subscribersGained",
     "subscribersLost",
     "likes",
@@ -159,7 +163,7 @@ def main():
         from google.oauth2.credentials import Credentials
         from googleapiclient.discovery import build
 
-        token_path = Path.home() / ".claude" / ".tmp" / "youtube_oauth_token.json"
+        token_path = get_token_path()
         if token_path.exists():
             creds = Credentials.from_authorized_user_file(str(token_path))
             yt = build("youtube", "v3", credentials=creds)

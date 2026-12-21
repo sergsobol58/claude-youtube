@@ -1,14 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Removes the skill. Keys, tokens and backups in ~/.config/youtube-skill stay.
+
 main() {
-    echo "Uninstalling claude-youtube..."
-
-    # Remove skill directory
-    rm -rf "${HOME}/.claude/skills/youtube"
-
-    echo "claude-youtube uninstalled."
-    echo "Restart Claude Code to complete removal."
+    rm -rf "${HOME}/.claude/skills/youtube" "${HOME}/.agents/skills/youtube"
+    echo "youtube skill removed from Claude Code and Codex."
+    echo "Credentials and backups, if any, remain in ~/.config/youtube-skill"
 }
 
 main "$@"

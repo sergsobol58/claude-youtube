@@ -66,7 +66,7 @@ Zero tolerance for slow starts. The "Viewed vs Swiped Away" metric is decided in
 |------|--------|-------------------|
 | 1 | **External Funnels** | Shorts RPM is too low to be the primary revenue. Use Shorts as a massive top-of-funnel for email lists, products, courses, or apps. A 100K-sub Shorts channel can build a 10K email list in months. |
 | 2 | **Brand Deals** | Shorts sponsorships pay per-video, not per-view. 50K-100K subs with high engagement = $500-2K per sponsored Short. Brands want the audience reach. |
-| 3 | **Shorts Ad Share** | RPM: $0.01-$0.07/1K Engaged Views (finance: up to $0.30). At 1M views/month = $10-70. Using 1 licensed music track = 50% share to rights holder. Use original audio or royalty-free music to keep 100%. |
+| 3 | **Shorts Ad Share** | RPM: $0.01-$0.07/1K Engaged Views (finance: up to $0.30). At 1M views/month = $10-70. Music does not cut your own share. From Feb 2027, earning requires 10M qualified Shorts views per 90 days. |
 | 4 | **Shopping Affiliate** | Quick product showcases and "things I use" Shorts convert well. Link in description. Natural for lifestyle, tech, and beauty niches. |
 | 5 | **Long-form AdSense (bridge strategy)** | Publish 1-2 long-form videos per week to capture subscribers gained from Shorts. Long-form RPM is 10-100x Shorts RPM. This is the real monetisation play. |
 | 6 | **Memberships** | At scale (50K+ subs), offer exclusive Shorts, bloopers, or community access. $0.99-$4.99/month. YouTube takes 30%. |
@@ -90,6 +90,6 @@ Shorts growth is nonlinear — one viral hit can add 10K-50K subs in a week. But
 
 **1. No long-form bridge** — Building a massive Shorts audience but never giving them long-form content. Revenue stays at $0.01-$0.07 RPM forever. The channel is big but broke. **Fix**: Start publishing 1 long-form video per week by the time you hit 5K subs. Tease long-form in Shorts end-cards. The long-form bridge is where Shorts-first channels actually make money.
 
-**2. Music licensing revenue drain** — Using trending licensed audio on every Short. Each track with a licensed song forces a 50% revenue share to the rights holder, cutting already-low RPM in half. **Fix**: Use original audio, voiceover, or royalty-free music for at least 50% of Shorts. Save licensed audio for trend-riding Hero content where virality justifies the revenue split.
+**2. Licensed music on longer Shorts** — Shorts over 1 minute that contain claimed content are blocked and cannot earn. Music does not reduce your own revenue share on shorter ones. **Fix**: Keep licensed audio to Shorts under 1 minute; use original audio, voiceover, or royalty-free music above that.
 
 **3. Ignoring the freshness window** — Taking a 2-week break and expecting to resume where you left off. The September 2025 algorithm update weights recency heavily — Shorts older than 28-30 days receive drastically reduced distribution. Inconsistent posting resets the channel's momentum. **Fix**: Build a 2-week content buffer. Batch-film 20-30 Shorts in one session. Schedule daily publishing even during breaks. If you stop posting, expect 2-3 weeks of rebuilding before distribution normalises.

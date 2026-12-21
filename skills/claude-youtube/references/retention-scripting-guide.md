@@ -56,7 +56,7 @@
 
 | Format | Interrupt Frequency |
 |--------|-------------------|
-| Pre-recorded | Every 30 seconds |
+| Pre-recorded | Small visual change every ~30 seconds, structural interrupt every 60-90 seconds |
 | Live | Every 2-3 minutes |
 | Shorts | Every 2-3 seconds |
 
@@ -122,7 +122,7 @@ Source: AIR Media-Tech, 5 documented patterns
 
 - Videos outperforming channel average retention by **15%+** receive **2.3x more algorithmic promotion**
 - A **10 percentage point retention improvement** = **25%+ impression increase**
-- **AI narration** = **70% lower retention** vs human-fronted content
+- **AI narration**: a "70% lower retention" figure circulates, but this guide has no source for it. Treat it as a risk to measure on your own videos, not a benchmark
 
 ---
 
@@ -189,10 +189,10 @@ work. Study A/B thumbnail tests from successful creators in your niche.
 
 - **55% of viewers leave in the first 60 seconds** -- the hook is the single highest-leverage optimization
 - **"Hey guys welcome back"** is a measurable retention killer -- avoid channel-first openings entirely
-- **AI narration drops retention by 70%** -- always prefer human-fronted content unless the channel is explicitly AI-themed
+- **AI narration may cost retention** (unverified) -- compare 30-second retention and AVD on your own videos before deciding
 - **Only 16% reach the final 10%** of a video -- any CTA placed only at the end is seen by a fraction of viewers
 - **8-minute mark unlocks mid-roll ads** but do not pad content to reach it -- retention loss from padding costs more than mid-roll revenue gains
-- **Pattern interrupt frequency differs by format** -- every 30s for pre-recorded is aggressive but data-supported; live content needs longer intervals (2-3 min)
+- **Pattern interrupt frequency differs by format** -- pre-recorded needs a visual change every ~30s and a structural break every 60-90s; live content needs longer intervals (2-3 min)
 - **15%+ above channel average retention** is the threshold for algorithmic boost -- optimize your best-performing content types, not underperformers
 - **Shorts optimal length is 15-30s** for completion rate, even though 3-minute Shorts are now allowed `[2025]`
 - **The suspension bridge pattern (open loops)** delivers the highest completion rate improvement (68%) -- prioritize open-loop scripting over other techniques

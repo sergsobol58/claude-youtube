@@ -66,7 +66,7 @@ Not required. This skill runs as a single sequential workflow.
 
 1. **Load references**: Read `references/thumbnail-ctr-guide.md` and `references/seo-playbook.md` before generating output.
 2. **Analyze the title**: Identify what information the title already communicates. The thumbnail must add NEW information — never duplicate the title.
-3. **Determine focal strategy**: Based on niche and topic, decide the primary visual approach (face-driven, object-driven, text-driven, comparison, transformation).
+3. **Determine focal strategy**: Based on niche and topic, decide the primary visual approach (face-driven, object-driven, diagram-driven, text-driven, comparison, transformation). For a faceless channel, do not invent a presenter: lead with a diagram, object or number, and skip the Expression/Emotion section.
 4. **Build the primary brief**: Specify every visual element with enough detail that a designer can execute without questions.
 5. **Create 3 A/B variants**: Each must change ONE meaningful variable from the primary concept.
 6. **Run synergy check**: Verify title + thumbnail follow the information split rule.
@@ -134,24 +134,24 @@ Not required. This skill runs as a single sequential workflow.
 - **What changes from primary**: [One specific variable — color, text, expression, composition]
 - **Why test this**: [Hypothesis for why this might outperform]
 - **Target segment**: [Who this variant appeals to more — new viewers, returning, search, browse]
-- **Predicted CTR direction**: [Higher/Lower than primary and why]
+- **Predicted effect**: [On clicks and on watch time, and why]
 
 ### Variant B: [Concept Name]
 - **What changes from primary**: [One specific variable]
 - **Why test this**: [Hypothesis]
 - **Target segment**: [Who this appeals to]
-- **Predicted CTR direction**: [Higher/Lower and why]
+- **Predicted effect**: [On clicks and on watch time, and why]
 
 ### Variant C: [Concept Name]
 - **What changes from primary**: [One specific variable]
 - **Why test this**: [Hypothesis]
 - **Target segment**: [Who this appeals to]
-- **Predicted CTR direction**: [Higher/Lower and why]
+- **Predicted effect**: [On clicks and on watch time, and why]
 
 ### A/B Testing Protocol
 - **Minimum test duration**: [Hours/days before statistical significance]
-- **Primary metric**: CTR (impressions click-through rate)
-- **Secondary metric**: AVD (to ensure clicks aren't misleading)
+- **Primary metric**: Watch time (this is how YouTube picks the winner)
+- **Secondary metric**: CTR (shows whether the packaging or the content drove the result)
 - **Sample size note**: [Minimum impressions before drawing conclusions]
 
 ---
